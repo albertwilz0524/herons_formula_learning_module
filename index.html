@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heron's Formula Learning Module</title>
+    
+    <!-- MathJax for LaTeX Rendering -->
+    <!-- This script is essential for the LaTeX to work. -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        /* General Styling */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 25px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        h1 {
+            text-align: center;
+        }
+
+        /* Section Styling */
+        .section {
+            margin-bottom: 30px;
+        }
+        .example, #solution {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        /* Interactive Elements */
+        #problem-statement {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2980b9;
+            margin-bottom: 15px;
+        }
+        #user-answer {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+            margin-right: 10px;
+            width: 250px;
+        }
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #3498db;
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #regen-btn {
+            background-color: #27ae60;
+        }
+        #regen-btn:hover {
+            background-color: #229954;
+        }
+
+        /* Feedback and Solution Styling */
+        #feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            min-height: 24px;
+        }
+        .correct {
+            color: #27ae60;
+        }
+        .incorrect {
+            color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Heron's Formula Learning Module</h1>
+
+    <!-- Section 1: Introduction to the Formula -->
+    <div class="section">
+        <h2>What is Heron's Formula?</h2>
+        <p>
+            Heron's formula is a powerful tool used in geometry to find the area of a triangle when you know the lengths of all three of its sides. This is particularly useful when you don't know the triangle's height, which is required for the standard area formula \( (\frac{1}{2} \times \text{base} \times \text{height}) \).
+        </p>
+        <h3>The Formula</h3>
+        <p>
+            Let the lengths of the sides of the triangle be \(a\), \(b\), and \(c\).
+        </p>
+        <p><strong>Step 1: Calculate the semi-perimeter (\(s\))</strong></p>
+        <p>The semi-perimeter is half of the triangle's perimeter.</p>
+        $$ s = \frac{a+b+c}{2} $$
+        
+        <p><strong>Step 2: Calculate the Area (\(A\))</strong></p>
+        <p>Use the semi-perimeter and the side lengths in Heron's formula:</p>
+        $$ A = \sqrt{s(s-a)(s-b)(s-c)} $$
+    </div>
+
+    <!-- Section 2: Worked Examples -->
+    <div class="section">
+        <h2>Worked Examples</h2>
+
+        <div class="example">
+            <h3>Example 1</h3>
+            <p>Find the area of a triangle with sides \(a = 5\), \(b = 6\), and \(c = 7\).</p>
+            <p><strong>Solution:</strong></p>
+            <ol>
+                <li>
+                    <strong>Calculate the semi-perimeter (\(s\)):</strong>
+                    $$ s = \frac{5+6+7}{2} = \frac{18}{2} = 9 $$
+                </li>
+                <li>
+                    <strong>Apply Heron's Formula:</strong>
+                    $$ A = \sqrt{9(9-5)(9-6)(9-7)} $$
+                    $$ A = \sqrt{9(4)(3)(2)} $$
+                    $$ A = \sqrt{216} $$
+                    $$ A \approx 14.70 $$
+                </li>
+            </ol>
+            <p>The area of the triangle is approximately <strong>14.70</strong> square units.</p>
+        </div>
+
+        <div class="example">
+            <h3>Example 2</h3>
+            <p>Find the area of a triangle with sides \(a = 10\), \(b = 12\), and \(c = 15\).</p>
+            <p><strong>Solution:</strong></p>
+            <ol>
+                <li>
+                    <strong>Calculate the semi-perimeter (\(s\)):</strong>
+                    $$ s = \frac{10+12+15}{2} = \frac{37}{2} = 18.5 $$
+                </li>
+                <li>
+                    <strong>Apply Heron's Formula:</strong>
+                    $$ A = \sqrt{18.5(18.5-10)(18.5-12)(18.5-15)} $$
+                    $$ A = \sqrt{18.5(8.5)(6.5)(3.5)} $$
+                    $$ A = \sqrt{3577.4375} $$
+                    $$ A \approx 59.81 $$
+                </li>
+            </ol>
+            <p>The area of the triangle is approximately <strong>59.81</strong> square units.</p>
+        </div>
+    </div>
+
+    <!-- Section 3: Interactive Problem Generator -->
+    <div class="section">
+        <h2>Practice Problem</h2>
+        <div id="problem-statement"></div>
+        <div>
+            <input type="number" id="user-answer" placeholder="Your answer (2 decimal places)">
+            <button id="check-btn">Check Answer</button>
+            <button id="regen-btn">Regenerate Question</button>
+        </div>
+        <div id="feedback"></div>
+        <div id="solution" style="display: none;"></div>
+    </div>
+
+</div>
+
+<script>
+    // State variables
+    let currentSides = { a: 0, b: 0, c: 0 };
+    let correctArea = 0;
+    let attempts = 0;
+
+    // DOM element references
+    const problemStatementEl = document.getElementById('problem-statement');
+    const userAnswerEl = document.getElementById('user-answer');
+    const checkBtn = document.getElementById('check-btn');
+    const regenBtn = document.getElementById('regen-btn');
+    const feedbackEl = document.getElementById('feedback');
+    const solutionEl = document.getElementById('solution');
+
+    function generateProblem() {
+        let a, b, c;
+        // Generate side lengths that form a valid triangle
+        // using the Triangle Inequality Theorem (a+b > c, a+c > b, b+c > a)
+        do {
+            a = Math.floor(Math.random() * 20) + 5; // side a between 5 and 24
+            b = Math.floor(Math.random() * 20) + 5; // side b between 5 and 24
+            c = Math.floor(Math.random() * 20) + 5; // side c between 5 and 24
+        } while (!(a + b > c && a + c > b && b + c > a));
+
+        currentSides = { a, b, c };
+        
+        // Calculate the correct area
+        const s = (a + b + c) / 2;
+        correctArea = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+
+        // Update the UI
+        problemStatementEl.textContent = `Find the area of a triangle with sides a = ${a}, b = ${b}, and c = ${c}.`;
+        
+        // Reset for new problem
+        attempts = 0;
+        userAnswerEl.value = '';
+        userAnswerEl.disabled = false;
+        checkBtn.disabled = false;
+        feedbackEl.innerHTML = '';
+        solutionEl.style.display = 'none';
+        solutionEl.innerHTML = '';
+    }
+
+    function checkAnswer() {
+        const userAnswer = parseFloat(userAnswerEl.value);
+        const roundedCorrectArea = parseFloat(correctArea.toFixed(2));
+
+        if (isNaN(userAnswer)) {
+            feedbackEl.textContent = 'Please enter a valid number.';
+            feedbackEl.className = 'incorrect';
+            return;
+        }
+        
+        attempts++;
+        
+        if (userAnswer === roundedCorrectArea) {
+            feedbackEl.textContent = 'Correct! Well done!';
+            feedbackEl.className = 'correct';
+            userAnswerEl.disabled = true;
+            checkBtn.disabled = true;
+            showSolution();
+        } else {
+            if (attempts < 2) {
+                feedbackEl.textContent = 'Not quite. Please try again!';
+                feedbackEl.className = 'incorrect';
+            } else {
+                feedbackEl.innerHTML = `Incorrect. The correct answer is <strong>${roundedCorrectArea}</strong>. Here's how to solve it:`;
+                feedbackEl.className = 'incorrect';
+                userAnswerEl.disabled = true;
+                checkBtn.disabled = true;
+                showSolution();
+            }
+        }
+    }
+
+    function showSolution() {
+        const { a, b, c } = currentSides;
+        const s = (a + b + c) / 2;
+        const s_minus_a = s - a;
+        const s_minus_b = s - b;
+        const s_minus_c = s - c;
+        const area_unrounded = Math.sqrt(s * s_minus_a * s_minus_b * s_minus_c);
+
+        const solutionHTML = `
+            <h3>Solution</h3>
+            <p>Given sides are \(a = ${a}\), \(b = ${b}\), and \(c = ${c}\).</p>
+            <ol>
+                <li>
+                    <strong>Calculate the semi-perimeter (\(s\)):</strong>
+                    $$ s = \\frac{${a}+${b}+${c}}{2} = \\frac{${a+b+c}}{2} = ${s.toFixed(2)} $$
+                </li>
+                <li>
+                    <strong>Apply Heron's Formula:</strong>
+                    $$ A = \\sqrt{s(s-a)(s-b)(s-c)} $$
+                    $$ A = \\sqrt{${s.toFixed(2)}(${s.toFixed(2)}-${a})(${s.toFixed(2)}-${b})(${s.toFixed(2)}-${c})} $$
+                    $$ A = \\sqrt{${s.toFixed(2)}(${s_minus_a.toFixed(2)})(${s_minus_b.toFixed(2)})(${s_minus_c.toFixed(2)})} $$
+                    $$ A = \\sqrt{${(s * s_minus_a * s_minus_b * s_minus_c).toFixed(4)}} $$
+                    $$ A \\approx ${area_unrounded.toFixed(2)} $$
+                </li>
+            </ol>
+            <p>The area is approximately <strong>${area_unrounded.toFixed(2)}</strong> square units.</p>
+        `;
+        
+        solutionEl.innerHTML = solutionHTML;
+        solutionEl.style.display = 'block';
+
+        // VERY IMPORTANT: Tell MathJax to re-render the new LaTeX content
+        MathJax.typesetPromise();
+    }
+
+    // Event Listeners
+    checkBtn.addEventListener('click', checkAnswer);
+    regenBtn.addEventListener('click', generateProblem);
+
+    // Also allow pressing Enter to check answer
+    userAnswerEl.addEventListener('keyup', function(event) {
+        if (event.key === 'Enter') {
+            checkAnswer();
+        }
+    });
+
+    // Generate the first problem when the page loads
+    window.onload = generateProblem;
+
+</script>
+
+</body>
+</html>
